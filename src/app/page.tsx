@@ -2,6 +2,7 @@
 
 import SunriseSunset from "@/components/SunriseSunset";
 import Weather from "@/components/Weather";
+import WindSpeed from "@/components/WindSpeed";
 import { useState } from "react";
 
 interface CurrentWeatherType {
@@ -19,6 +20,9 @@ interface CurrentWeatherType {
 	weather: Array<{
 		description: string;
 	}>;
+	wind: {
+		speed: number;
+	}
 }
 
 
@@ -98,6 +102,7 @@ export default function Home() {
 									sunrise={currentWeather.sys.sunrise}
 									sunset={currentWeather.sys.sunset}
 								/>
+								<WindSpeed WindSpeed={currentWeather.wind.speed} />
 							</div>
 						</div>
 					)}
