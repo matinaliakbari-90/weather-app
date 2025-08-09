@@ -1,6 +1,7 @@
 "use client";
 
 import FeelsLike from "@/components/FeelsLike";
+import FiveDaysGraph from "@/components/FiveDays";
 import HourlyWeather from "@/components/HourlyWeather";
 import HumidityInfo from "@/components/Humidity";
 import SunriseSunset from "@/components/SunriseSunset";
@@ -121,6 +122,9 @@ export default function Home() {
 								/>
 								<HumidityInfo humidity={currentWeather.main.humidity} />
 								<VisibilityInfo visibility={currentWeather.visibility} />
+							</div>
+							<div className="md:col-span-2">
+								<FiveDaysGraph forecastData={forecastData} />
 							</div>
 						</div>
 					)}
