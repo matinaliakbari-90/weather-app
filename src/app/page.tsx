@@ -4,6 +4,7 @@ import FeelsLike from "@/components/FeelsLike";
 import HourlyWeather from "@/components/HourlyWeather";
 import HumidityInfo from "@/components/Humidity";
 import SunriseSunset from "@/components/SunriseSunset";
+import VisibilityInfo from "@/components/Visibility";
 import Weather from "@/components/Weather";
 import WindSpeed from "@/components/WindSpeed";
 import { useState } from "react";
@@ -28,6 +29,7 @@ interface CurrentWeatherType {
 	wind: {
 		speed: number;
 	}
+	visibility: number;
 }
 
 
@@ -118,6 +120,7 @@ export default function Home() {
 									feelsLikeTemperature={currentWeather.main.feels_like}
 								/>
 								<HumidityInfo humidity={currentWeather.main.humidity} />
+								<VisibilityInfo visibility={currentWeather.visibility} />
 							</div>
 						</div>
 					)}
