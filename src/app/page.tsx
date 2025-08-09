@@ -4,6 +4,7 @@ import FeelsLike from "@/components/FeelsLike";
 import FiveDaysGraph from "@/components/FiveDays";
 import HourlyWeather from "@/components/HourlyWeather";
 import HumidityInfo from "@/components/Humidity";
+import PressureInfo from "@/components/Pressure";
 import SunriseSunset from "@/components/SunriseSunset";
 import VisibilityInfo from "@/components/Visibility";
 import Weather from "@/components/Weather";
@@ -19,6 +20,7 @@ interface CurrentWeatherType {
 		temp_min: string;
 		feels_like: number;
 		humidity: number;
+		pressure: number;
 	};
 	sys: {
 		sunrise: number;
@@ -125,6 +127,9 @@ export default function Home() {
 							</div>
 							<div className="md:col-span-2">
 								<FiveDaysGraph forecastData={forecastData} />
+							</div>
+							<div className="md:col-span-1">
+								<PressureInfo pressure={currentWeather.main.pressure} />
 							</div>
 						</div>
 					)}
