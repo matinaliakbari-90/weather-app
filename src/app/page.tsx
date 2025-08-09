@@ -1,13 +1,31 @@
 "use client";
 
+import SunriseSunset from "@/components/SunriseSunset";
 import Weather from "@/components/Weather";
 import { useState } from "react";
+
+interface CurrentWeatherType {
+	name: string;
+	dt: number;
+	main: {
+		temp: string;
+		temp_max: string;
+		temp_min: string;
+	};
+	sys: {
+		sunrise: number;
+		sunset: number;
+	};
+	weather: Array<{
+		description: string;
+	}>;
+}
 
 
 export default function Home() {
 
 	const [city, setCity] = useState("")
-	const [currentWeather, setCurrentWeather] = useState(null)
+	const [currentWeather, setCurrentWeather] = useState<CurrentWeatherType | null>(null)
 	const [forecastData, setForecastData] = useState(null)
 	const [hourlyTemperatureData, setHourlyTemperatureData] = useState([])
 	const [errorAlert, setErrorAlert] = useState<string | null>(null)
@@ -74,6 +92,12 @@ export default function Home() {
 						<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 							<div className="md:col-span-2">
 								<Weather currentWeather={currentWeather} />
+							</div>
+							<div className="md:col-span-1">
+								<SunriseSunset
+									sunrise={currentWeather.sys.sunrise}
+									sunset={currentWeather.sys.sunset}
+								/>
 							</div>
 						</div>
 					)}
