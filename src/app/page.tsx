@@ -5,6 +5,7 @@ import FiveDaysGraph from "@/components/FiveDays";
 import HourlyWeather from "@/components/HourlyWeather";
 import HumidityInfo from "@/components/Humidity";
 import PressureInfo from "@/components/Pressure";
+import RainInfo from "@/components/Rain";
 import SunriseSunset from "@/components/SunriseSunset";
 import VisibilityInfo from "@/components/Visibility";
 import Weather from "@/components/Weather";
@@ -33,6 +34,9 @@ interface CurrentWeatherType {
 		speed: number;
 	}
 	visibility: number;
+	rain?: {
+		"1h": number;
+	};
 }
 
 
@@ -130,6 +134,7 @@ export default function Home() {
 							</div>
 							<div className="md:col-span-1">
 								<PressureInfo pressure={currentWeather.main.pressure} />
+								<RainInfo rainVolume={currentWeather.rain?.["1h"] || 0} />
 							</div>
 						</div>
 					)}

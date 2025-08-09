@@ -13,7 +13,7 @@ export default function PressureInfo({ pressure }: { pressure: number }) {
     }
 
     return (
-        <div className="bg-gray-900 p-8 rounded-lg mb-3">
+        <div className="bg-gray-900 p-8 rounded-lg mb-4">
             <h2 className="text-2xl font-bold mb-4">Pressure</h2>
             <div className="flex items-center justify-center">
                 <FaTachometerAlt className="mr-2" />
