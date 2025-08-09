@@ -2,6 +2,7 @@
 
 import FeelsLike from "@/components/FeelsLike";
 import HourlyWeather from "@/components/HourlyWeather";
+import HumidityInfo from "@/components/Humidity";
 import SunriseSunset from "@/components/SunriseSunset";
 import Weather from "@/components/Weather";
 import WindSpeed from "@/components/WindSpeed";
@@ -15,6 +16,7 @@ interface CurrentWeatherType {
 		temp_max: string;
 		temp_min: string;
 		feels_like: number;
+		humidity: number;
 	};
 	sys: {
 		sunrise: number;
@@ -115,6 +117,7 @@ export default function Home() {
 									actualTemperature={Number(currentWeather.main.temp)}
 									feelsLikeTemperature={currentWeather.main.feels_like}
 								/>
+								<HumidityInfo humidity={currentWeather.main.humidity} />
 							</div>
 						</div>
 					)}
