@@ -12,7 +12,7 @@ export default function Home() {
 	const [errorAlert, setErrorAlert] = useState<string | null>(null)
 
 	const fetchWeatherData = async () => {
-		const apiKey = "";
+		const apiKey = "6d7c534954c6bc75a7ce16d8f2eb1108";
 		const commonUrl = `https://api.openweathermap.org/data/2.5/`;
 		const weatherUrl = `${commonUrl}/weather?q=${city}&appid=${apiKey}&units=metric`;
 		const forecastUrl = `${commonUrl}/forecast?q=${city}&appid=${apiKey}&units=metric`;
@@ -52,22 +52,24 @@ export default function Home() {
 	}
 
 	return (
-		<div className="min-h-screen flex flex-col items-center justify-center bg-gray-800 text-white p-4">
-			<main className="text-center flex-1 w-full">
-				<h1 className="text-4xl font-bold mb-8">
-					Welcome to the Weather App!
-				</h1>
+		<div className="bg-gray-800 text-white pt-4">
+			<div className="max-w-7xl mx-auto min-h-screen flex flex-col items-center justify-center p-4">
+				<main className="text-center flex-1 w-full">
+					<h1 className="text-2xl md:text-4xl font-bold mb-8">
+						Welcome to the Weather App!
+					</h1>
 
-				<div className="flex items-center justify-center mb-8">
-					<input value={city} onChange={(e) => setCity(e.target.value)} className="p-4 mr-4 bg-gray-700 text-white rounded" type="text" placeholder="Entry city name" />
-					
-					<button onClick={fetchWeatherData} className="p-4 bg-blue-500 text-white rounded cursor-pointer">
-						Search
-					</button>
-				</div>
+					<div className="flex items-center justify-center mb-8">
+						<input value={city} onChange={(e) => setCity(e.target.value)} className="p-4 mr-4 bg-gray-700 text-white rounded w-full max-w-2xl" type="text" placeholder="Entry city name" />
 
-				{errorAlert && <div className="text-red-500 mb-4">{errorAlert}</div>}
-			</main>
+						<button onClick={fetchWeatherData} className="p-4 bg-blue-500 text-white rounded cursor-pointer">
+							Search
+						</button>
+					</div>
+
+					{errorAlert && <div className="text-red-500 mb-4">{errorAlert}</div>}
+				</main>
+			</div>
 		</div>
 	);
 }
