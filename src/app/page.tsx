@@ -1,5 +1,6 @@
 "use client";
 
+import FeelsLike from "@/components/FeelsLike";
 import HourlyWeather from "@/components/HourlyWeather";
 import SunriseSunset from "@/components/SunriseSunset";
 import Weather from "@/components/Weather";
@@ -13,6 +14,7 @@ interface CurrentWeatherType {
 		temp: string;
 		temp_max: string;
 		temp_min: string;
+		feels_like: number;
 	};
 	sys: {
 		sunrise: number;
@@ -107,6 +109,12 @@ export default function Home() {
 							</div>
 							<div className="md:col-span-2">
 								<HourlyWeather hourlyTemperatureData={hourlyTemperatureData} />
+							</div>
+							<div className="md:col-span-1">
+								<FeelsLike
+									actualTemperature={Number(currentWeather.main.temp)}
+									feelsLikeTemperature={currentWeather.main.feels_like}
+								/>
 							</div>
 						</div>
 					)}
