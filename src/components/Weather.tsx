@@ -49,7 +49,7 @@ export default function Weather({ currentWeather }: {currentWeather: CurrentWeat
     }
 
     return (
-        <div className="bg-gray-900 p-8 rounded-lg mb-3">
+        <div className="bg-gray-900 p-8 rounded-lg">
             <div className="flex justify-between items-center">
                 <div>
                     <h2 className="text-2xl font-bold mb-2">{currentWeather.name}</h2>

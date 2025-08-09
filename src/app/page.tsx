@@ -1,5 +1,6 @@
 "use client";
 
+import HourlyWeather from "@/components/HourlyWeather";
 import SunriseSunset from "@/components/SunriseSunset";
 import Weather from "@/components/Weather";
 import WindSpeed from "@/components/WindSpeed";
@@ -103,6 +104,9 @@ export default function Home() {
 									sunset={currentWeather.sys.sunset}
 								/>
 								<WindSpeed WindSpeed={currentWeather.wind.speed} />
+							</div>
+							<div className="md:col-span-2">
+								<HourlyWeather hourlyTemperatureData={hourlyTemperatureData} />
 							</div>
 						</div>
 					)}
