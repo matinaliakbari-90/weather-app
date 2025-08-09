@@ -1,5 +1,6 @@
 "use client";
 
+import Weather from "@/components/Weather";
 import { useState } from "react";
 
 
@@ -68,6 +69,14 @@ export default function Home() {
 					</div>
 
 					{errorAlert && <div className="text-red-500 mb-4">{errorAlert}</div>}
+
+					{currentWeather && forecastData && hourlyTemperatureData.length > 0 && (
+						<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+							<div className="md:col-span-2">
+								<Weather currentWeather={currentWeather} />
+							</div>
+						</div>
+					)}
 				</main>
 			</div>
 		</div>
