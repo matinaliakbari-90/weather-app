@@ -24,3 +24,10 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+
+@layer base {
+  p {
+    color: rgba(158, 160, 160, 0.762);
+  }
+}

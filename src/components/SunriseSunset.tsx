@@ -2,7 +2,7 @@ import moment from "moment";
 
 export default function SunriseSunset({ sunrise, sunset }: { sunrise: number; sunset: number }) {
     return (
-        <div className="bg-gray-900 p-8 rounded-lg mb-4">
+        <div className="bg-gray-900 p-8 rounded-lg mb-4 shadow-2xl">
             <h2 className="text-2xl font-bold mb-4">Sunrise and Sunset</h2>
             <p className="text-lg mb-2">
                 Sunrise: {moment.unix(sunrise).format("HH:mm")}

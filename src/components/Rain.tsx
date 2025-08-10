@@ -15,7 +15,7 @@ export default function RainInfo({ rainVolume }: { rainVolume: number }) {
     }
 
     return (
-        <div className="bg-gray-900 p-8 rounded-lg mb-8">
+        <div className="bg-gray-900 p-8 rounded-lg mb-8 shadow-2xl">
             <h2 className="text-2xl font-bold mb-4">Rainfall</h2>
             <div className="flex items-center justify-center">
                 <FaCloudShowersHeavy className="mr-2" />

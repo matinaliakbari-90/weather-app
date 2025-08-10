@@ -10,7 +10,7 @@ export default function VisibilityInfo({ visibility }: { visibility: number }) {
     }
 
     return (
-        <div className="bg-gray-900 p-8 rounded-lg mb-2">
+        <div className="bg-gray-900 p-8 rounded-lg mb-2 shadow-2xl">
             <h2 className="text-2xl font-bold mb-4">Visibility</h2>
             <p className="text-lg mb-2">Current Visibility: {visibility} meters</p>
             <p className="text-lg">{visibilityDescription}</p>

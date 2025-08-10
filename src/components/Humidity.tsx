@@ -10,7 +10,7 @@ export default function HumidityInfo({ humidity }: { humidity: number }) {
     }
 
     return (
-        <div className="bg-gray-900 p-8 rounded-lg mb-3">
+        <div className="bg-gray-900 p-8 rounded-lg mb-3 shadow-2xl">
             <h2 className="text-2xl font-bold mb-4">Humidity</h2>
             <p className="text-xl mb-2 font-bold">{humidity}</p>
             <p className="text-lg">{humidityDescription}</p>

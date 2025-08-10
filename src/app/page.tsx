@@ -92,14 +92,14 @@ export default function Home() {
 		<div className="bg-gray-800 text-white pt-4">
 			<div className="max-w-7xl mx-auto min-h-screen flex flex-col items-center justify-center p-4">
 				<main className="text-center flex-1 w-full">
-					<h1 className="text-2xl md:text-4xl font-bold mb-8">
+					<h1 className="text-2xl md:text-4xl font-bold mb-8 text-gray-200">
 						Welcome to the Weather App!
 					</h1>
 
 					<div className="flex items-center justify-center mb-8">
-						<input value={city} onChange={(e) => setCity(e.target.value)} className="p-4 mr-4 bg-gray-700 text-white rounded w-full max-w-2xl" type="text" placeholder="Entry city name" />
+						<input value={city} onChange={(e) => setCity(e.target.value)} className="px-4 py-3.5 mr-4 bg-gray-700 text-white rounded w-full max-w-2xl outline-0 focus:ring-3 focus:ring-gray-500 transition-all duration-400" type="text" placeholder="Entry city or country name" />
 
-						<button onClick={fetchWeatherData} className="p-4 bg-blue-500 text-white rounded cursor-pointer">
+						<button onClick={fetchWeatherData} className="px-4 py-3.5 bg-blue-700 hover:bg-blue-800 transition-colors text-white rounded cursor-pointer">
 							Search
 						</button>
 					</div>

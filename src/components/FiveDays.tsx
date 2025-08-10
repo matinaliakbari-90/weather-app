@@ -67,7 +67,7 @@ export default function FiveDaysGraph({ forecastData }: FiveDaysGraphProps) {
 
 
     return (
-        <div className="bg-gray-900 p-8 rounded-lg text-left">
+        <div className="bg-gray-900 p-8 rounded-lg text-left shadow-2xl">
             <h2 className="text-2xl font-bold mb-4">5-Day Forecast Graph</h2>
             <canvas ref={chartRef} width="400" height="200"></canvas>
         </div>

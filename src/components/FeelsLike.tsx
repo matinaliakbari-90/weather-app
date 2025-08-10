@@ -12,7 +12,7 @@ export default function FeelsLike({ actualTemperature, feelsLikeTemperature }: {
     }
     
     return (
-        <div className="bg-gray-900 p-8 rounded-lg mb-3">
+        <div className="bg-gray-900 p-8 rounded-lg mb-3 shadow-2xl">
             <h2 className="text-2xl font-bold mb-4">Feels Like</h2>
             <p className="text-xl mb-2 font-bold">{feelsLikeTemperature}°C</p>
             <p className="text-lg">{description}</p>
