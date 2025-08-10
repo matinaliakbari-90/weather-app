@@ -49,7 +49,7 @@ export default function Home() {
 	const [errorAlert, setErrorAlert] = useState<string | null>(null)
 
 	const fetchWeatherData = async () => {
-		const apiKey = "6d7c534954c6bc75a7ce16d8f2eb1108";
+		const apiKey = process.env.NEXT_PUBLIC_API_KEY;
 		const commonUrl = `https://api.openweathermap.org/data/2.5/`;
 		const weatherUrl = `${commonUrl}/weather?q=${city}&appid=${apiKey}&units=metric`;
 		const forecastUrl = `${commonUrl}/forecast?q=${city}&appid=${apiKey}&units=metric`;
@@ -116,7 +116,7 @@ export default function Home() {
 									sunrise={currentWeather.sys.sunrise}
 									sunset={currentWeather.sys.sunset}
 								/>
-								<WindSpeed WindSpeed={currentWeather.wind.speed} />
+								<WindSpeed windSpeed={currentWeather.wind.speed} />
 							</div>
 							<div className="md:col-span-2">
 								<HourlyWeather hourlyTemperatureData={hourlyTemperatureData} />

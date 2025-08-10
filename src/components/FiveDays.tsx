@@ -1,3 +1,5 @@
+"use client";
+
 import { Chart, ChartConfiguration } from "chart.js/auto";
 import moment from "moment";
 import { useEffect, useRef } from "react";
@@ -42,9 +44,9 @@ export default function FiveDaysGraph({ forecastData }: FiveDaysGraphProps) {
                         {
                             label: "Average Temperature (°C)",
                             data: uniqueData.avgTemps,
-                            fill: false,
+                            fill: true,
                             borderColor: "rgb(75, 192, 192)",
-                            tension: 0.1
+                            tension: 0.5
                         }
                     ]
                 }

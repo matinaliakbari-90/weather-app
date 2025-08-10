@@ -1,5 +1,9 @@
 import moment from "moment";
-import { FaCloud, FaCloudRain, FaSmog, FaSnowflake, FaSun } from "react-icons/fa";
+import { FaCloud, FaCloudRain, FaSmog, FaSnowflake, FaSun, FaWind } from "react-icons/fa";
+import { BsFillCloudsFill } from "react-icons/bs";
+import { RiMistFill } from "react-icons/ri";
+import { GiSmokeBomb } from "react-icons/gi";
+import { GiDustCloud } from "react-icons/gi";
 
 interface CurrentWeatherPropsType {
     name: string;
@@ -14,7 +18,7 @@ interface CurrentWeatherPropsType {
     }>;
 }
 
-export default function Weather({ currentWeather }: {currentWeather: CurrentWeatherPropsType}) {
+export default function Weather({ currentWeather }: { currentWeather: CurrentWeatherPropsType }) {
 
     const formatDateTime = (timestamp: number) => {
         return moment.unix(timestamp).format("MMMM D, ddd HH:mm");
@@ -25,22 +29,33 @@ export default function Weather({ currentWeather }: {currentWeather: CurrentWeat
             case "clear sky":
                 return <FaSun />;
             case "few clouds":
+                return <BsFillCloudsFill />;
             case "scattered clouds":
+                return <BsFillCloudsFill />;
             case "broken clouds":
                 return <FaCloud />;
             case "shower rain":
+                return <FaCloudRain />;
             case "rain":
                 return <FaCloudRain />;
             case "snow":
                 return <FaSnowflake />;
             case "mist":
+                return <RiMistFill />;
             case "smoke":
+                return <GiSmokeBomb />;
             case "haze":
+                return <RiMistFill />;
             case "dust":
+                return <GiDustCloud />;
             case "fog":
+                return <RiMistFill />;
             case "sand":
+                return <GiDustCloud />;
             case "ash":
+                return <GiDustCloud />;
             case "squall":
+                return <FaWind />;
             case "tornado":
                 return <FaSmog />;
             default:
@@ -61,7 +76,7 @@ export default function Weather({ currentWeather }: {currentWeather: CurrentWeat
             </div>
 
             <p className="text-5xl mb-4 mt-4 font-bold">
-                {currentWeather.main.temp}°C
+                {currentWeather.main.temp} <span className="text-4xl">°C</span>
             </p>
 
             <div className="flex items-center justify-between mb-4">
@@ -72,8 +87,8 @@ export default function Weather({ currentWeather }: {currentWeather: CurrentWeat
                     </p>
                 </div>
                 <div>
-                    <p className="text-sm">High: {currentWeather.main.temp_max}°C</p>
-                    <p className="text-sm">Low: {currentWeather.main.temp_min}°C</p>
+                    <p className="text-sm">High: {currentWeather.main.temp_max} <span className="text-[12px]">°C</span></p>
+                    <p className="text-sm">Low: {currentWeather.main.temp_min} <span className="text-[12px]">°C</span></p>
                 </div>
             </div>
         </div>
